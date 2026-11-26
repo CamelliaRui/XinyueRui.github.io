@@ -1,5 +1,16 @@
 [
   {
+    "title": "AI Scientist Intern",
+    "organization": "Xaira Therapeutics",
+    "organizationUrl": "https://www.xaira.com/",
+    "location": "South San Francisco, CA",
+    "startDate": "May 2026",
+    "endDate": "Present",
+    "bullets": [
+      "Developing agentic systems for drug discovery, contributing to <a href=\"https://www.xaira.com/news/x-scientist-recursive-self-improving-agentic-ai-platform\" target=\"_blank\" rel=\"noopener\" class=\"text-accent hover:text-accent-hover\">X-Scientist</a>, Xaira's recursive self-improving agentic AI platform"
+    ]
+  },
+  {
     "title": "ML Research Intern — AI for Biology",
     "organization": "Genentech, Inc.",
     "organizationUrl": "https://www.gene.com/",
