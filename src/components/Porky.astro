@@ -20,10 +20,10 @@ const touches = [
           <path d="M73 150Q66 119 107 116L143 115L174 95L236 89L285 112L277 179H98Q77 162 73 150Z" />
         </clipPath>
         <clipPath id="body">
-          <path d="M163 0H900V300H611V174H470V300H202L221 159L202 163L224 142L190 157L218 131L203 135L232 109L194 117L208 103L152 116L179 100Z" />
+          <path d="M163 0H900V300H605V174L598 166Q593 112 550 117Q509 116 502 160L495 170L470 174V300H202L221 159L202 163L224 142L190 157L218 131L203 135L232 109L194 117L208 103L152 116L179 100Z" />
         </clipPath>
         <clipPath id="paw">
-          <path d="M505 164H598L611 180V300H470V180L503 173Z" />
+          <path d="M470 183H504L505 165Q506 156 516 148L507 151Q519 130 541 135L534 130Q553 131 562 140L558 131Q575 140 578 147L578 141Q596 153 596 175L599 184H611V300H470Z" />
         </clipPath>
       </defs>
       <!-- Fur normally hidden by the back paws becomes visible on a flick. -->
@@ -35,8 +35,14 @@ const touches = [
         <path fill="#fbe9da" stroke="#603c2b" stroke-width="4" d="M140 121Q74 108 73 143Q71 161 109 159L148 153Z" />
         <use href="#porky" clip-path="url(#feet)" />
       </g>
+      <!-- Keep the shoulder behind the paw so a full wave never exposes the background. -->
+      <path fill="#663d2a" d="M490 166C489 88 615 85 607 168Q593 184 559 181Q516 181 490 166Z" />
       <use href="#porky" clip-path="url(#body)" />
-      <use class="paw" href="#porky" clip-path="url(#paw)" />
+      <g class="paw">
+        <!-- This brown outline moves with the white fur, including its upper edge. -->
+        <path fill="#553023" d="M507 182Q496 156 518 137Q533 122 556 127Q602 135 598 176L593 184L513 181Z" />
+        <use href="#porky" clip-path="url(#paw)" />
+      </g>
 
       <g class="happy">
         <!-- Sleepy eyes follow the tilt of his head. -->
@@ -147,7 +153,7 @@ const touches = [
   [data-action="tail"] .annoyed, [data-action="feet"] .annoyed { opacity: 1; }
   .heart { transform: translate(813px, 16px); }
   [data-action="paw"] .heart { transform: translate(524px, 50px); }
-  .paw { transform-origin: 550px 168px; }
+  .paw { transform-origin: 550px 159px; }
   .tail { transform-origin: 164px 108px; }
   .feet { transform-origin: 253px 121px; }
 
@@ -178,16 +184,19 @@ const touches = [
 
   @media (prefers-reduced-motion: no-preference) {
     .paw { animation: swing 4.8s ease-in-out infinite; }
-    [data-action="paw"] .paw { animation: reach 1.25s ease-in-out; }
+    /* Pause the idle angle and add the wave to it, avoiding a snap on touch. */
+    [data-action="paw"] .paw {
+      animation: swing 4.8s ease-in-out infinite paused, reach 1.25s ease-in-out;
+    }
     [data-action="tail"] .tail { animation: flick 1.25s ease-out; }
     [data-action="feet"] .feet { animation: withdraw 1.25s ease-out; }
     [data-action="belly"] .upright { animation: sit 320ms ease-out; }
     [data-action] .heart { animation: float 1.3s ease-out both; }
     @keyframes swing {
-      0%, 52%, 100% { transform: rotate(0deg); }
-      15% { transform: rotate(-8deg); }
-      30% { transform: rotate(5deg); }
-      42% { transform: rotate(-2deg); }
+      0%, 52%, 100% { rotate: 0deg; }
+      15% { rotate: -8deg; }
+      30% { rotate: 5deg; }
+      42% { rotate: -2deg; }
     }
     @keyframes reach {
       22%, 58% { transform: rotate(24deg); }
