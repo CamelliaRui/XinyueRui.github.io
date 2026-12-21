@@ -19,18 +19,11 @@ import publications from '../data/publications.json';
           <p class="text-sm text-text-secondary mt-1">
             {pub.authors} &middot; {pub.venue}, {pub.year}
           </p>
-          {(pub.doi || pub.url) && (
+          {pub.doi && (
             <div class="flex gap-2 mt-2">
-              {pub.doi && (
-                <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener" class="inline-block px-3 py-1 text-xs bg-accent-light text-accent rounded-full hover:bg-accent hover:text-white transition-colors">
-                  DOI
-                </a>
-              )}
-              {pub.url && (
-                <a href={pub.url} target="_blank" rel="noopener" class="inline-block px-3 py-1 text-xs bg-accent-light text-accent rounded-full hover:bg-accent hover:text-white transition-colors">
-                  PDF
-                </a>
-              )}
+              <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener" class="inline-block px-3 py-1 text-xs bg-accent-light text-accent rounded-full hover:bg-accent hover:text-white transition-colors">
+                DOI
+              </a>
             </div>
           )}
         </div>
