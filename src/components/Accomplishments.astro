@@ -8,7 +8,13 @@ import accomplishments from '../data/accomplishments.json';
       {accomplishments.map((a: any) => (
         <div class="py-4">
           <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-            <h3 class="text-base font-medium">{a.title}</h3>
+            <h3 class="text-base font-medium">
+              {a.url ? (
+                <a href={a.url} target="_blank" rel="noopener" class="text-accent hover:text-accent-hover">{a.title}</a>
+              ) : (
+                a.title
+              )}
+            </h3>
             <span class="text-sm text-text-secondary whitespace-nowrap">{a.date}</span>
           </div>
           <p class="text-sm text-text-secondary mt-1">{a.institution}</p>
