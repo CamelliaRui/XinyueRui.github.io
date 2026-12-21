@@ -26,16 +26,16 @@
     ]
   },
   {
-    "title": "Research Assistant — SCFM",
+    "title": "Research Assistant — scFM",
     "organization": "Prof. Nicholas Mancuso & Prof. Steven Gazal",
     "organizationUrl": "https://www.mancusolab.com",
     "location": "Los Angeles, California",
     "startDate": "Mar 2024",
     "endDate": "Present",
     "bullets": [
-      "Developed a machine learning method SCFM that identifies gene-to-disease associations on the largest-scale single-cell RNA-seq data (4.1GB), utilizing coordinate ascent variational inference",
+      "Developed a machine learning method scFM that identifies gene-to-disease associations on the largest-scale single-cell RNA-seq data (4.1GB), utilizing coordinate ascent variational inference",
       "Achieved an average of 32% improvement in sensitivity and discovered an average of 15% more genetic variants when benchmarking against the existing method through extensive simulations",
-      "Built a new Python package implementing SCFM framework with JAX, leveraging big data technologies and HPC clusters to achieve ultra-fast computing speed with an average inference time 15x faster than the existing method (1.3s vs 20s)",
+      "Built a new Python package implementing scFM framework with JAX, leveraging big data technologies and HPC clusters to achieve ultra-fast computing speed with an average inference time 15x faster than the existing method (1.3s vs 20s)",
       "Enabled robustness on calibration and model misspecification over 4000+ simulation scenarios and benchmarked the method against baseline and other published models",
       "Accepted as the first-author abstract to a top-tier conference American Society of Human Genetics, demonstrating strong communication and publication skills"
     ]
