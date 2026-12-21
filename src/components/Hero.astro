@@ -1,12 +1,19 @@
 ---
 import SocialIcons from './SocialIcons.astro';
 ---
-<section class="pt-32 pb-16 text-center">
-  <div class="max-w-2xl mx-auto px-6">
-    <h1 class="text-5xl font-bold tracking-tight mb-3">
+<section class="max-w-4xl mx-auto px-6 pt-28 pb-6 md:pt-36 md:pb-12 md:grid md:grid-cols-[29%_1fr] md:items-center md:gap-14">
+  <img
+    src="/camellia.jpg"
+    width="400"
+    height="400"
+    alt="Camellia Rui"
+    class="mx-auto mb-7 w-[min(11rem,58vw)] rounded-[1.25rem] ring-1 ring-border md:mb-0 md:w-full"
+  />
+  <div class="max-w-lg mx-auto text-center md:text-left">
+    <h1 class="text-[clamp(1.55rem,8vw,2.5rem)] md:text-[clamp(2rem,4.7vw,2.75rem)] leading-tight font-bold tracking-tight mb-5">
       Camellia (Xinyue) Rui
     </h1>
-    <p class="text-base text-text-secondary leading-relaxed mb-8 max-w-lg mx-auto">
+    <p class="text-base text-text-secondary leading-relaxed mb-6">
       I'm a fifth-year PhD student in Biostatistics at USC, co-advised by
       <a href="https://mancusolab.github.io/" target="_blank" rel="noopener" class="text-accent hover:text-accent-hover">Dr. Nicholas Mancuso</a> and
       <a href="https://gazal-lab.org/" target="_blank" rel="noopener" class="text-accent hover:text-accent-hover">Dr. Steven Gazal</a>.
@@ -14,6 +21,8 @@ import SocialIcons from './SocialIcons.astro';
       with the goal of understanding the genetic architecture of complex diseases at cell-type resolution.
       I'm currently an AI Scientist intern at <a href="https://xaira.com/" target="_blank" rel="noopener" class="text-accent hover:text-accent-hover">Xaira Therapeutics</a>.
     </p>
-    <SocialIcons />
+    <div class="w-fit mx-auto md:mx-0">
+      <SocialIcons />
+    </div>
   </div>
 </section>
