@@ -1,14 +1,17 @@
 ---
-import ExperienceCard from './ExperienceCard.astro';
 import experience from '../data/experience.json';
+
+const internships = experience.filter(job => job.title.endsWith('Intern')).slice(0, 2);
 ---
-<section id="experience" class="py-16">
-  <div class="max-w-4xl mx-auto px-6">
-    <h2 class="text-2xl font-semibold mb-8">Experience</h2>
-    <div class="space-y-2">
-      {experience.map((exp: any) => (
-        <ExperienceCard {...exp} />
-      ))}
+<section class="more" id="experience">
+  <h2>Experience</h2>
+  {internships.map(job => (
+    <div class="line">
+      <time>{job.startDate.split(' ')[1]}</time>
+      <div>
+        <b><a href={job.organizationUrl} target="_blank" rel="noopener">{job.organization}</a></b> · {job.title}
+        <p>{job.startDate} – {job.endDate}</p>
+      </div>
     </div>
-  </div>
+  ))}
 </section>

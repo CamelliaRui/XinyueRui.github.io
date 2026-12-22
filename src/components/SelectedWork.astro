@@ -1,0 +1,121 @@
+---
+import publications from '../data/publications.json';
+const scfm = publications.find(p => p.preprint?.includes('26370917'))!;
+const xairaPost = 'https://www.xaira.com/news/x-scientist-recursive-self-improving-agentic-ai-platform';
+---
+<section aria-labelledby="work">
+  <div class="workhead"><h2 id="work">Selected work</h2></div>
+  <article data-kind="research">
+    <div class="paper">
+      <h3>{scfm.title}</h3>
+      <p><strong><span class="author">Xinyue Rui</span></strong>, <span class="author">Zixuan Eleanor Zhang</span>, <span class="author">Zeyun Lu</span>, <span class="author">Yifei Dai</span>, <span class="author">Nicholas Mancuso</span>, <span class="author">Steven Gazal</span></p>
+      <p><em>medRxiv preprint, 2026</em></p>
+      <p class="paper-links">
+        <a href={scfm.preprint} target="_blank" rel="noopener">Preprint</a> <span aria-hidden="true">/</span>
+        <a href={scfm.packageUrl} target="_blank" rel="noopener">Package</a> <span aria-hidden="true">/</span>
+        <a href="https://github.com/mancusolab/scfm" target="_blank" rel="noopener">Code</a>
+      </p>
+      <p class="summary">scFM jointly fine-maps single-cell eQTLs to identify likely causal variants and the cell types in which they act.</p>
+    </div>
+    <figure>
+      <a id="open-figure" href="https://www.medrxiv.org/content/10.64898/2026.12.18.26370917v1.full.pdf#page=5" target="_blank" rel="noopener" aria-label="Enlarge scFM Figure 1" aria-haspopup="dialog">
+        <img src="/figures/scfm-overview.png" loading="lazy" decoding="async" width="2244" height="1962" alt="scFM Figure 1. Panel A models gene expression across cell types from genotypes. Panel B shows inference of credible sets, effect sizes, covariance and active cell types.">
+        <span>Fig. 1 · scFM overview</span>
+      </a>
+      <a id="open-locus" href="https://www.medrxiv.org/content/10.64898/2026.12.18.26370917v1.full.pdf#page=21" target="_blank" rel="noopener" aria-label="Enlarge scFM Figure 8, PTPN2 and psoriasis" aria-haspopup="dialog">
+        <img src="/figures/scfm-ptpn2.png" loading="lazy" decoding="async" width="2304" height="1692" alt="Figure 8. Psoriasis GWAS and PTPN2 expression associations across nine immune cell types. Diamonds mark rs559406. Red bars show the five cell types scFM identifies as active.">
+        <span>Fig. 8 · PTPN2 and psoriasis</span>
+      </a>
+    </figure>
+  </article>
+  <article data-kind="ai">
+    <div class="paper">
+      <h3>X-Scientist: A Recursive Self-Improving Agentic AI Platform for Drug Discovery</h3>
+      <p><em>Research blog, 2026</em></p>
+      <p class="paper-links">
+        <a href={xairaPost} target="_blank" rel="noopener">Blog post</a> <span aria-hidden="true">/</span>
+        <a href="https://player.vimeo.com/video/1237458177?app_id=58479&amp;autopause=0&amp;badge=0&amp;player_id=0" target="_blank" rel="noopener">Video</a>
+      </p>
+      <p class="summary">X-Scientist coordinates AI agents to analyze biological data, evaluate drug targets, and plan experiments.</p>
+    </div>
+    <figure>
+      <a id="open-xaira" href="https://cdn.prod.website-files.com/6a7c170fadeb1150526cb3e3/6ad666466212b662e9725aa6_blog_figure_1.svg" target="_blank" rel="noopener" aria-label="Enlarge X-Scientist Figure 1" aria-haspopup="dialog">
+        <img src="/figures/x-scientist-workflow.svg" loading="lazy" decoding="async" width="2094" height="1268" alt="X-Scientist Figure 1. A lead agent plans research and verifies results from workers that use data, tools, and scientific models.">
+        <span>Fig. 1 · Agent workflow</span>
+      </a>
+      <a id="open-benchmark" href="https://cdn.prod.website-files.com/6a7c170fadeb1150526cb3e3/6ad7935e16b4226802d5ad80_Figure2_Oct20.jpg" target="_blank" rel="noopener" aria-label="Enlarge Figure 2, DrugDiscoveryBench and Terminal-Bench-Science" aria-haspopup="dialog">
+        <img src="/figures/x-scientist-benchmarks.jpg" loading="lazy" decoding="async" width="1348" height="1731" alt="Figure 2. DrugDiscoveryBench scores (top) and Terminal-Bench-Science life sciences resolution rates (bottom). X-Scientist is highlighted in magenta.">
+        <span>Fig. 2 · Benchmarks</span>
+      </a>
+    </figure>
+  </article>
+</section>
+
+<template id="open-figure-info">
+  <strong>Figure 1 · scFM model and inference</strong>
+  <div class="credit">Rui et al., medRxiv (2026) ·
+    <a href="https://www.medrxiv.org/content/10.64898/2026.12.18.26370917v1.full.pdf#page=5" target="_blank" rel="noopener">Page 5 ↗</a> ·
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></div>
+</template>
+<template id="open-locus-info">
+  <strong>Figure 8 · PTPN2 and psoriasis</strong>
+  <div class="credit">Rui et al., medRxiv (2026) ·
+    <a href="https://www.medrxiv.org/content/10.64898/2026.12.18.26370917v1.full.pdf#page=21" target="_blank" rel="noopener">Page 21 ↗</a> ·
+    <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a></div>
+</template>
+<template id="open-xaira-info">
+  <strong>Figure 1 · X-Scientist agent architecture</strong>
+  <div class="credit">Xaira Therapeutics (2026) ·
+    <a href={xairaPost} target="_blank" rel="noopener">Blog post ↗</a> ·
+    <a href="https://cdn.prod.website-files.com/6a7c170fadeb1150526cb3e3/6ad666466212b662e9725aa6_blog_figure_1.svg" target="_blank" rel="noopener">Original SVG ↗</a></div>
+</template>
+<template id="open-benchmark-info">
+  <strong>Figure 2 · DrugDiscoveryBench and Terminal-Bench-Science</strong>
+  <div class="credit">Xaira Therapeutics (2026) ·
+    <a href={xairaPost} target="_blank" rel="noopener">Blog post ↗</a> ·
+    <a href="https://cdn.prod.website-files.com/6a7c170fadeb1150526cb3e3/6ad7935e16b4226802d5ad80_Figure2_Oct20.jpg" target="_blank" rel="noopener">Original figure ↗</a></div>
+</template>
+<dialog id="full-figure" aria-labelledby="figure-title">
+  <div class="zoom-head">
+    <div id="figure-title"></div>
+    <div class="zoom-tools">
+      <button id="zoom-toggle" type="button" aria-pressed="false">Zoom in</button>
+      <button id="close-figure" type="button" aria-label="Close figure" autofocus>×</button>
+    </div>
+  </div>
+  <div class="fig-pane"></div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#full-figure')!;
+  const title = dialog.querySelector('#figure-title')!;
+  const zoom = dialog.querySelector('#zoom-toggle')!;
+  const pane = dialog.querySelector('.fig-pane')!;
+
+  function setZoom(on: boolean) {
+    pane.classList.toggle('enlarged', on);
+    zoom.setAttribute('aria-pressed', String(on));
+    zoom.textContent = on ? 'Fit' : 'Zoom in';
+    pane.scrollTo(0, 0);
+  }
+
+  for (const trigger of document.querySelectorAll<HTMLAnchorElement>('.home figure a[aria-haspopup="dialog"]')) {
+    trigger.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const info = document.getElementById(trigger.id + '-info');
+      const image = trigger.querySelector('img')?.cloneNode(true);
+      if (!(info instanceof HTMLTemplateElement) || !(image instanceof HTMLImageElement)) return;
+      event.preventDefault();
+      title.replaceChildren(info.content.cloneNode(true));
+      image.loading = 'eager';
+      pane.replaceChildren(image);
+      dialog.showModal();
+      setZoom(false);
+    });
+  }
+
+  zoom.addEventListener('click', () => setZoom(!pane.classList.contains('enlarged')));
+  dialog.querySelector('#close-figure')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

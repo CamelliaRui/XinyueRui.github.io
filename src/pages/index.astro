@@ -1,13 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import SelectedWork from '../components/SelectedWork.astro';
 import Experience from '../components/Experience.astro';
-import Accomplishments from '../components/Accomplishments.astro';
 import Publications from '../components/Publications.astro';
+import '../styles/home.css';
 ---
 <BaseLayout title="Camellia Rui">
-  <Hero />
-  <Experience />
-  <Accomplishments />
-  <Publications />
+  <div id="top" class="home">
+    <Hero />
+    <SelectedWork />
+    <Publications />
+    <Experience />
+  </div>
+  <div slot="footer" class="home">
+    <footer>Camellia Rui <a href="#top">Back to top ↑</a></footer>
+  </div>
 </BaseLayout>
