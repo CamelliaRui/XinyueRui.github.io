@@ -2,6 +2,7 @@
   {
     "title": "AI Scientist Intern",
     "organization": "Xaira Therapeutics",
+    "icon": "/companies/xaira.png",
     "organizationUrl": "https://www.xaira.com/",
     "location": "South San Francisco, CA",
     "startDate": "May 2026",
@@ -13,6 +14,7 @@
   {
     "title": "AI for Biology & Translation Intern",
     "organization": "Genentech, Inc.",
+    "icon": "/companies/genentech.svg",
     "organizationUrl": "https://www.gene.com/",
     "location": "South San Francisco, CA",
     "startDate": "May 2025",
