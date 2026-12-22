@@ -229,8 +229,12 @@ body:has(.home) {
   font-size: 15px;
 }
 
+#work,
 .more {
   scroll-margin-top: 96px;
+}
+
+.more {
   padding: 26px 0 14px;
 }
 
