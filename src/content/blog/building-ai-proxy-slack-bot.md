@@ -39,7 +39,7 @@ At query time, the bot retrieves the top 10 most relevant chunks and passes them
 
 ## Deploying on Modal
 
-The first version used Slack's Socket Mode, which requires a persistent WebSocket connection. I deployed it on Modal, and it worked — until I hit the free tier's $1 credit limit in about five hours. A 24/7 container costs roughly $5/day, which is not what you want for a bot that gets maybe five questions a week.
+The first version used Slack's Socket Mode, which requires a persistent WebSocket connection. I deployed it on Modal, and it worked — until I hit the free tier's \$1 credit limit in about five hours. A 24/7 container costs roughly \$5/day, which is not what you want for a bot that gets maybe five questions a week.
 
 The fix was switching to HTTP mode. Instead of maintaining a persistent connection, the bot now exposes a web endpoint that Slack sends events to. Modal spins up a container only when someone actually messages the bot, then shuts it down. Cost went from dollars per day to fractions of a cent per message.
 

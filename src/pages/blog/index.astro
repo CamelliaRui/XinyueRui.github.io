@@ -36,7 +36,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
             {post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
           <p class="text-text-secondary mt-2">{post.data.excerpt}</p>
-          <div class="flex gap-2 mt-3">
+          <div class="flex flex-wrap gap-2 mt-3">
             {post.data.tags.map((tag) => (
               <span class="px-2 py-0.5 text-xs bg-accent-light text-accent rounded-full">{tag}</span>
             ))}
