@@ -2,15 +2,48 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-bg: #FAFAF8;
-  --color-surface: #FFFFFF;
-  --color-text: #1A1A1A;
-  --color-text-secondary: #6B6B6B;
-  --color-accent: #C4763B;
-  --color-accent-hover: #A85D2A;
-  --color-accent-light: #F5E6D3;
-  --color-border: #E8E4DF;
+  /* Porky's seal-brown coat, cream paws and pink nose. */
+  --color-bg: #fff9f3;
+  --color-surface: #fffdf9;
+  --color-cream: #fbebdc;
+  --color-text: #3c2217;
+  --color-text-secondary: #655046;
+  --color-chestnut: #754936;
+  --color-accent: #98444a;
+  --color-accent-hover: #6e2e35;
+  --color-accent-light: #f6dfdb;
+  --color-border: #e2cabb;
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  ::selection {
+    background-color: var(--color-accent-light);
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  :is(p, li) a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.18em;
+  }
+}
+
+.prose {
+  --tw-prose-body: #543b30;
+  --tw-prose-headings: var(--color-text);
+  --tw-prose-bold: var(--color-text);
+  --tw-prose-code: var(--color-text);
+  --tw-prose-quotes: var(--color-chestnut);
+  --tw-prose-captions: var(--color-text-secondary);
+  --tw-prose-counters: var(--color-chestnut);
+  --tw-prose-bullets: var(--color-chestnut);
+  --tw-prose-quote-borders: var(--color-border);
+  --tw-prose-hr: var(--color-border);
 }
