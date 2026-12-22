@@ -164,7 +164,7 @@ body:has(.home) {
   letter-spacing: -.012em;
 }
 
-.home article p,.internship {
+.internship {
   display: grid;
   grid-template-columns: 40px 1fr auto;
   gap: 3px 16px;
@@ -224,6 +224,7 @@ body:has(.home) {
   }
 }
 
+.home article p,
 .line {
   font-size: 15px;
 }
