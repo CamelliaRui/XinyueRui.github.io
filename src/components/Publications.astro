@@ -1,7 +1,7 @@
 ---
 import publications from '../data/publications.json';
 
-const papers = publications.filter(p => p.venue === 'American Journal of Human Genetics')
+const papers = publications.filter(p => p.showInOtherPublications)
   .sort((a, b) => b.year - a.year);
 ---
 <section class="more" id="publications">
