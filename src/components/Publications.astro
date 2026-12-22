@@ -1,15 +1,24 @@
 ---
 import publications from '../data/publications.json';
+
+const entries = publications.map((pub) => ({
+  ...pub,
+  links: [
+    { label: 'Preprint', href: pub.preprint },
+    { label: 'Package', href: pub.packageUrl },
+    { label: 'DOI', href: pub.doi && `https://doi.org/${pub.doi}` },
+  ].filter((link) => link.href),
+}));
 ---
 <section id="publications" class="py-16">
   <div class="max-w-4xl mx-auto px-6">
     <h2 class="text-2xl font-semibold mb-8">Publications</h2>
     <div class="space-y-6">
-      {publications.map((pub: any) => (
+      {entries.map((pub) => (
         <div>
           <h3 class="text-base font-medium">
-            {pub.url ? (
-              <a href={pub.url} target="_blank" rel="noopener" class="text-accent hover:text-accent-hover">
+            {pub.preprint || pub.url ? (
+              <a href={pub.preprint || pub.url} target="_blank" rel="noopener" class="text-accent hover:text-accent-hover">
                 {pub.title}
               </a>
             ) : (
@@ -19,11 +28,13 @@ import publications from '../data/publications.json';
           <p class="text-sm text-text-secondary mt-1">
             {pub.authors} &middot; {pub.venue}, {pub.year}
           </p>
-          {pub.doi && (
-            <div class="flex gap-2 mt-2">
-              <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener" class="inline-block px-3 py-1 text-xs bg-accent-light text-accent rounded-full hover:bg-accent hover:text-white transition-colors">
-                DOI
-              </a>
+          {pub.links.length > 0 && (
+            <div class="flex flex-wrap gap-2 mt-2">
+              {pub.links.map(({ label, href }) => (
+                <a href={href} target="_blank" rel="noopener" class="inline-block px-3 py-1 text-xs bg-accent-light text-accent rounded-full hover:bg-accent hover:text-white transition-colors">
+                  {label}
+                </a>
+              ))}
             </div>
           )}
         </div>
