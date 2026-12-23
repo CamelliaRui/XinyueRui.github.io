@@ -88,6 +88,8 @@ Ultimately, I believe that virtual cell models applied to target discovery will 
 
 How long will current virtual cell paradigms endure? While the "bitter lesson" for biological modeling may not have fully arrived, it could be right around the corner<sup>[20](#ref-20)</sup>. Challenges that seem daunting today will become tractable as we build robust verification layers<sup>[21](#ref-21)</sup> and iterate on ground-truth perturbation datasets and genetic architecture of complex traits from population level human genetics data.
 
+*All four figures in this post were generated with Google Gemini.*
+
 ## References & Bibliography
 
 1. <span id="ref-1" class="scroll-mt-28"></span>[The Virtual Cell Will Be More Like Gwas Than Alphafold. *Andrew Carroll* (2025).](https://andrewcarroll.github.io/2025/12/23/the-virtual-cell-will-be-more-like-GWAS-than-AlphaFold.html)
