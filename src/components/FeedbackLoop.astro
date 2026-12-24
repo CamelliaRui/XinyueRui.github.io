@@ -95,8 +95,6 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
     <!-- SVG hit testing accounts for the letterboxing on the homepage card. -->
     <path class="pipette-hit" d="M64 52L180 255L293 448L367 576"
       stroke="transparent" stroke-width="135" pointer-events="stroke" />
-    <path class="pointer" d="M0 0L13 66L27 49L43 76L57 68L41 42L64 39Z"
-      stroke="#10283e" stroke-width="6" fill="white" />
   </svg>
 </span>
 
@@ -117,7 +115,7 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
     object-fit: contain;
   }
   .loop svg { pointer-events: none; }
-  .fade, .cluster, .activate, .ripple, .pointer, .return, .agents, .excite, .restart {
+  .fade, .cluster, .activate, .ripple, .return, .agents, .excite, .restart {
     opacity: 0;
     animation-duration: 7.2s;
     animation-iteration-count: infinite;
@@ -151,11 +149,6 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
     from { opacity: 1; transform: scale(.15); }
     to { opacity: 0; transform: scale(1.18); }
   }
-  .pointer { animation-name: cursor; }
-  .loop[data-steering] .pointer {
-    transform: translate(var(--px), var(--py)) !important;
-    opacity: 1 !important;
-  }
   .return { animation-name: send; }
   .pulse { stroke-dasharray: 0.8 130; animation-name: lead; }
   .trail { stroke: #35bfa7; }
@@ -188,13 +181,6 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
     36% { opacity: 0; transform: scale(.65); }
     40% { opacity: 1; }
     47% { opacity: 0; transform: scale(1.5); }
-  }
-  @keyframes cursor {
-    0%, 28% { opacity: 0; transform: translate(1280px, 521px); }
-    36% { opacity: 1; transform: translate(1370px, 530px); }
-    48% { transform: translate(1300px, 578px); }
-    58% { opacity: 1; transform: translate(1372px, 606px); }
-    65%, 100% { opacity: 0; transform: translate(1315px, 620px); }
   }
   @keyframes send {
     54% { opacity: 0; stroke-dashoffset: 17; }
@@ -233,24 +219,5 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
     const drop = loop.querySelector('.drop')!;
     drop.addEventListener('animationend', resetDrop);
     drop.addEventListener('animationcancel', resetDrop);
-
-    let idle: number;
-    function release() {
-      window.clearTimeout(idle);
-      delete loop.dataset.steering;
-    }
-    loop.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || reduced.matches) return;
-      const rect = loop.getBoundingClientRect();
-      const u = (event.clientX - rect.left) / rect.width;
-      const v = (event.clientY - rect.top) / rect.height;
-      // Keep the illustrated cursor inside the code pane, clear of the agents.
-      loop.style.setProperty('--px', (1275 + 122 * u - 29 * v) + 'px');
-      loop.style.setProperty('--py', (487 + 132 * v + 14 * u) + 'px');
-      loop.dataset.steering = '';
-      window.clearTimeout(idle);
-      idle = window.setTimeout(release, 1250);
-    });
-    loop.addEventListener('pointerleave', release);
   });
 </script>
