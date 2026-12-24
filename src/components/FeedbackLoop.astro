@@ -18,10 +18,11 @@ const networks = [
     edges: 'M998 401L1055 347L1081 387L998 401L1044 454L1081 387L1133 407L1044 454M1081 387L1184 353',
   },
 ];
+const artwork = '/blog/the-bitter-lesson-in-biology/feedback-loop.webp';
 const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011 882 770 771 L678 735 L572 692';
 ---
 <span class:list={['loop', { thumbnail: decorative }]} data-feedback-loop>
-  <img src="/blog/the-bitter-lesson-in-biology/feedback-loop.webp" width="1774" height="887"
+  <img src={artwork} width="1774" height="887"
     alt={decorative ? '' : 'A gene regulatory network flows from a virtual cell into a laptop. AI agents send a signal back to the culture dish.'} />
   <svg viewBox="0 0 1774 887" aria-hidden="true" focusable="false" fill="none"
        stroke-linecap="round" stroke-linejoin="round">
@@ -30,6 +31,14 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
         <stop stop-color="white" stop-opacity="0" />
         <stop offset="0.54" stop-color="white" />
       </linearGradient>
+      <clipPath id="pipette-plunger">
+        <path d="M18 12H113L127 85Q98 94 81 111L67 103H18Z" />
+      </clipPath>
+      <radialGradient id="pipette-liquid" cx=".35" cy=".28" r=".76">
+        <stop stop-color="#d4ffff" />
+        <stop offset=".58" stop-color="#5be0df" />
+        <stop offset="1" stop-color="#009da5" />
+      </radialGradient>
     </defs>
     <path class="fade" d="M1045 65H1305V261Q1203 252 1190 328L1197 454H1045Z" fill="url(#network-fade)" />
     <g stroke="#087d97" stroke-width="9">
@@ -60,6 +69,32 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
       ))}
     </g>
     <path class="restart" d="M303 706Q303 423 464 355" pathLength="100" stroke="#d47549" stroke-width="11" />
+    <!-- During dispensing, replace only the plunger and the printed drop. -->
+    <g class="dose">
+      <g clip-path="url(#pipette-plunger)">
+        <rect width="130" height="115" fill="white" />
+        <image class="plunger" href={artwork} width="1774" height="887" />
+      </g>
+      <!-- Continue the far rim of the dish behind the moving drop. -->
+      <path fill="#fefefe" d="M349 568H384V618H349Z" />
+      <path stroke="#688d98" stroke-width="1.8" d="M348 587.2L385 585" />
+      <path stroke="#90afb7" stroke-width="3" d="M348 593.4L385 591.4" />
+      <path fill="#edf5f6" d="M349 596L384 594V619H349Z" />
+      <g transform="translate(367 566)">
+        <g class="drop">
+          <path d="M0 5C-2 17-12 26-12 36A12 12 0 0 0 12 36C12 26 2 17 0 5Z"
+            fill="url(#pipette-liquid)" stroke="#007782" stroke-width="2.5" />
+          <path d="M-4 26Q-9 36-5 39" stroke="white" stroke-width="3.5" />
+        </g>
+      </g>
+      <g transform="translate(367 667)" stroke="#008994">
+        <ellipse class="wave" rx="99" ry="34" stroke-width="6" />
+        <ellipse class="wave echo" rx="75" ry="25" stroke-width="5" />
+      </g>
+    </g>
+    <!-- SVG hit testing accounts for the letterboxing on the homepage card. -->
+    <path class="pipette-hit" d="M64 52L180 255L293 448L367 576"
+      stroke="transparent" stroke-width="135" pointer-events="stroke" />
     <path class="pointer" d="M0 0L13 66L27 49L43 76L57 68L41 42L64 39Z"
       stroke="#10283e" stroke-width="6" fill="white" />
   </svg>
@@ -82,8 +117,11 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
     object-fit: contain;
   }
   .loop svg { pointer-events: none; }
-  .loop svg * { animation-duration: 7.2s; animation-iteration-count: infinite; }
-  .fade, .cluster, .activate, .ripple, .pointer, .return, .agents, .excite, .restart { opacity: 0; }
+  .fade, .cluster, .activate, .ripple, .pointer, .return, .agents, .excite, .restart {
+    opacity: 0;
+    animation-duration: 7.2s;
+    animation-iteration-count: infinite;
+  }
   .fade { animation-name: fade; }
   .excite, .restart, .return { stroke-dasharray: 17 110; animation-timing-function: linear; }
   .excite { animation-name: excite; }
@@ -91,6 +129,28 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
   .agents { animation-name: agents; }
   .activate, .ripple { transform-box: fill-box; transform-origin: center; }
   .activate { animation-name: activate; }
+  .dose { display: none; }
+  .loop[data-dispensing] .dose { display: inline; }
+  .loop[data-dispensing] .plunger { animation: press 1.25s ease-in-out both; }
+  .loop[data-dispensing] .drop { animation: dispense 1.25s ease-in-out both; }
+  .loop[data-dispensing] .wave { animation: spread .64s ease-out .58s both; }
+  .loop[data-dispensing] .echo { animation-delay: .68s; animation-duration: .57s; }
+  @keyframes press {
+    0%, 67%, 100% { transform: none; }
+    18%, 34% { transform: translate(12px, 21px); }
+  }
+  @keyframes dispense {
+    0%, 100% { transform: none; opacity: 1; }
+    20% { transform: translateY(-6px) scale(1.36, 1.44); animation-timing-function: ease-in; }
+    46% { transform: translateY(58px) scale(1.35, .9); }
+    51% { transform: translateY(92px) scale(1.9, .2); opacity: 1; }
+    55% { transform: translateY(100px) scale(2.3, 0); opacity: 0; }
+    72% { transform: scale(.2); opacity: 0; }
+  }
+  @keyframes spread {
+    from { opacity: 1; transform: scale(.15); }
+    to { opacity: 0; transform: scale(1.18); }
+  }
   .pointer { animation-name: cursor; }
   .loop[data-steering] .pointer {
     transform: translate(var(--px), var(--py)) !important;
@@ -130,13 +190,11 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
     47% { opacity: 0; transform: scale(1.5); }
   }
   @keyframes cursor {
-    28% { opacity: 0; transform: translate(1278px, 591px); }
-    34% { opacity: 1; transform: translate(1380px, 508px); }
-    43% { transform: translate(1572px, 557px); }
-    52%, 56% { transform: translate(1511px, 631px); }
-    54% { transform: translate(1511px, 631px) scale(.7); }
-    60% { opacity: 1; }
-    65%, 100% { opacity: 0; transform: translate(1402px, 598px); }
+    0%, 28% { opacity: 0; transform: translate(1280px, 521px); }
+    36% { opacity: 1; transform: translate(1370px, 530px); }
+    48% { transform: translate(1300px, 578px); }
+    58% { opacity: 1; transform: translate(1372px, 606px); }
+    65%, 100% { opacity: 0; transform: translate(1315px, 620px); }
   }
   @keyframes send {
     54% { opacity: 0; stroke-dashoffset: 17; }
@@ -167,6 +225,15 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
 <script>
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll<HTMLElement>('[data-feedback-loop]').forEach(loop => {
+    const pipette = loop.querySelector<SVGPathElement>('.pipette-hit')!;
+    pipette.addEventListener('pointerenter', () => {
+      if (!reduced.matches) loop.dataset.dispensing = '';
+    });
+    const resetDrop = () => { delete loop.dataset.dispensing; };
+    const drop = loop.querySelector('.drop')!;
+    drop.addEventListener('animationend', resetDrop);
+    drop.addEventListener('animationcancel', resetDrop);
+
     let idle: number;
     function release() {
       window.clearTimeout(idle);
@@ -177,8 +244,8 @@ const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011
       const rect = loop.getBoundingClientRect();
       const u = (event.clientX - rect.left) / rect.width;
       const v = (event.clientY - rect.top) / rect.height;
-      // Keep the illustrated cursor on the slanted screen, including its tail.
-      loop.style.setProperty('--px', (1275 + 332 * u - 31 * v) + 'px');
+      // Keep the illustrated cursor inside the code pane, clear of the agents.
+      loop.style.setProperty('--px', (1275 + 122 * u - 29 * v) + 'px');
       loop.style.setProperty('--py', (487 + 132 * v + 14 * u) + 'px');
       loop.dataset.steering = '';
       window.clearTimeout(idle);
