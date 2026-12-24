@@ -76,9 +76,7 @@ x^* = \underset{x \in \mathcal{X}}{\arg\max}
 \left[I(Y_x; Y_{x_*} \mid \mathcal{D})\right]}{C(x)}
 $$
 
-Here, $p_{\mathrm{target}}$ represents the distribution of disease-relevant biological contexts we ultimately care about. The conditional mutual information measures how much observing the outcome of a proposed experiment is expected to reduce our predictive uncertainty in those contexts.
-
-Here, $p_{\mathrm{target}}$ represents the distribution of target biological contexts. For instance, generating primary immune cell data across diverse disease states yields far greater predictive value for therapeutic targets than generating additional data from an engineered cell line.
+Here, $p_{\mathrm{target}}$ describes the distribution of disease-relevant contexts we want to make predictions about. Conditional mutual information measures how much we expect an experiment’s outcome to reduce our uncertainty about those predictions. For example, if we want to prioritize therapeutic targets for immune diseases, data from primary immune cells across disease states may tell us more than additional data from an engineered cell line.
 
 Yet a fundamental bottleneck remains: models can be confidently wrong about unobserved biology, as their uncertainty estimates are inherently constrained by existing knowledge and representations.
 
