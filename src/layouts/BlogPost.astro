@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import 'katex/dist/katex.min.css';
 
 interface Props {
   title: string;
@@ -28,3 +29,23 @@ const { title, date, tags } = Astro.props;
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .prose :global(.katex-display) {
+    overflow-x: auto;
+    padding: 0.55em 0;
+    font-size: clamp(0.76rem, 2vw, 0.96rem);
+  }
+  .prose :global(.katex-display > .katex) { min-width: max-content; }
+  .prose :global(.katex) { line-height: 1.2; }
+  .prose :global(figure img) { margin: 0 auto; }
+  .prose :global(.feedback-loop img) { mix-blend-mode: multiply; }
+  .prose :global(figcaption) { text-align: center; font-size: 0.9rem; }
+  .prose :global(.post-references) { font-size: 1rem; line-height: 1.65; }
+  .prose :global(:is(li, sup)[id]) { scroll-margin-top: 7rem; }
+  .prose :global(.post-references li:target) { background-color: var(--color-cream); }
+  @media (max-width: 520px) {
+    .prose :global(table) { font-size: 0.84rem; line-height: 1.45; hyphens: auto; }
+    .prose :global(:is(td, th)) { padding: 0.7em 0.35em; }
+  }
+</style>

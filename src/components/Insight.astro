@@ -1,6 +1,10 @@
 ---
 import { getEntry } from 'astro:content';
 
+const latestSlug = 'the-bitter-lesson-in-biology';
+const latest = await getEntry('blog', latestSlug);
+if (!latest) throw new Error('Missing featured post: ' + latestSlug);
+
 const slug = 'gwas-is-dead-long-live-the-virtual-cell';
 const post = await getEntry('blog', slug);
 if (!post) throw new Error(`Missing featured post: ${slug}`);
@@ -20,87 +24,103 @@ const chromosomes = peaks.map((height, i) => {
   return points.join('');
 });
 ---
-<a class="insight" href={`/blog/${slug}/`}>
-  <div class="copy">
+<section class="insights" aria-label="Recent insights">
+  <a class="insight latest" href={`/blog/${latestSlug}/`}>
     <span class="label">New insight</span>
-    <h2>{firstLine},<br />{secondLine}</h2>
+    <img src={`/blog/${latestSlug}/feedback-loop.webp`} width="1774" height="887" alt="" />
+    <h2>{latest.data.title}</h2>
     <span class="read">Read the post <span aria-hidden="true">→</span></span>
-  </div>
-  <svg viewBox="0 0 365 140" aria-hidden="true" focusable="false">
-    <defs>
-      <radialGradient id="cytoplasm" cx=".36" cy=".3" r=".75">
-        <stop stop-color="#fff7e9" />
-        <stop offset=".7" stop-color="#ffdccc" />
-        <stop offset="1" stop-color="#e8988e" />
-      </radialGradient>
-      <radialGradient id="nucleus" cx=".34" cy=".25" r=".84">
-        <stop stop-color="#da8588" />
-        <stop offset="1" stop-color="#903e53" />
-      </radialGradient>
-      <g id="mitochondrion" stroke="#427a77" stroke-width="1.3">
-        <path d="M-10 2C-14-5 1-10 9-5C16 0 9 6 4 4Q0 2-4 6Q-8 8-10 2Z" fill="#91beb3" />
-        <path d="M-7 2Q-6-5-3 0T1-2T5-2T9-1" fill="none" />
-      </g>
-    </defs>
-    <path d="M5 21V112H167" fill="none" stroke="#a88874" stroke-width="1.2" />
-    <path d="M5 56H167" stroke="#be6661" stroke-dasharray="4 4" />
-    <g stroke-linecap="round" stroke-width="2.9">
-      {chromosomes.map((dots, i) =>
-        <path d={dots} stroke={i % 2 ? '#bc5c56' : '#508783'} />
-      )}
-    </g>
-    <g fill="#a73f4e">
-      {[[28, 53], [54, 25], [119, 44]].map(([x, y], i) => (
-        <g transform={`translate(${x} ${y})`}>
-          <path d="M0 0v16m-1 3v4m3 3v7m-4 3v6" stroke="#b24952" stroke-width="3" stroke-dasharray=".1 5" stroke-linecap="round" />
-          <circle r="3.2" />
-          <circle class="signal" r="5" fill="none" stroke="currentColor" style={`animation-delay:${i * .34}s`} />
+  </a>
+  <a class="insight" href={`/blog/${slug}/`}>
+    <span class="label">Previous insight</span>
+    <svg viewBox="0 0 365 140" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="cytoplasm" cx=".36" cy=".3" r=".75">
+          <stop stop-color="#fff7e9" />
+          <stop offset=".7" stop-color="#ffdccc" />
+          <stop offset="1" stop-color="#e8988e" />
+        </radialGradient>
+        <radialGradient id="nucleus" cx=".34" cy=".25" r=".84">
+          <stop stop-color="#da8588" />
+          <stop offset="1" stop-color="#903e53" />
+        </radialGradient>
+        <g id="mitochondrion" stroke="#427a77" stroke-width="1.3">
+          <path d="M-10 2C-14-5 1-10 9-5C16 0 9 6 4 4Q0 2-4 6Q-8 8-10 2Z" fill="#91beb3" />
+          <path d="M-7 2Q-6-5-3 0T1-2T5-2T9-1" fill="none" />
         </g>
-      ))}
-    </g>
-    <path d="M181 69H224M215 61L224 69L215 77" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-    <circle class="transfer" cx="181" cy="69" r="3.6" fill="#c45852" />
-    <g class="cell">
-      <path d="M242 58C246 30 268 18 291 13S339 20 349 47S357 98 331 116S281 126 260 111S236 81 242 58Z" fill="url(#cytoplasm)" stroke="#b35b55" stroke-width="2" />
-      <path d="M247 59C251 34 271 23 293 18S334 25 344 49S352 95 328 112S284 121 263 107S241 83 247 59Z" fill="none" stroke="#fffaf1" stroke-width="2" />
-      <use href="#mitochondrion" transform="translate(268 46) rotate(-31)" />
-      <use href="#mitochondrion" transform="translate(330 70) rotate(75)" />
-      <use href="#mitochondrion" transform="translate(290 104) rotate(19) scale(.85)" />
-      <g fill="none" stroke="#cf7b65" stroke-width="2.6" stroke-linecap="round">
-        <path d="M291 38Q306 32 318 48M295 32Q310 28 321 42M300 26Q312 24 318 31" />
-        <path d="M262 77Q264 91 277 94M256 79Q257 92 269 97" />
+      </defs>
+      <path d="M5 21V112H167" fill="none" stroke="#a88874" stroke-width="1.2" />
+      <path d="M5 56H167" stroke="#be6661" stroke-dasharray="4 4" />
+      <g stroke-linecap="round" stroke-width="2.9">
+        {chromosomes.map((dots, i) =>
+          <path d={dots} stroke={i % 2 ? '#bc5c56' : '#508783'} />
+        )}
       </g>
-      <g fill="#d48a67">
-        <circle cx="281" cy="33" r="2" /><circle cx="257" cy="62" r="3.5" />
-        <circle cx="266" cy="66" r="1.8" /><circle cx="328" cy="49" r="3" />
-        <circle cx="320" cy="90" r="2.5" /><circle cx="310" cy="101" r="4" />
-        <circle cx="322" cy="99" r="1.7" /><circle cx="303" cy="111" r="1.9" />
-      </g>
-      <g class="nucleus">
-        <circle cx="294" cy="69" r="23" fill="url(#nucleus)" stroke="#913d4a" stroke-width="1.5" />
-        <path d="M278 66L291 54L306 63L296 76L282 80L278 66L306 63L307 81L296 76L291 54" fill="none" stroke="#ffddd0" stroke-opacity=".75" />
-        {[[278,66],[291,54],[306,63],[296,76],[282,80],[307,81]].map(([x,y]) => (
-          <circle cx={x} cy={y} r="2.6" fill="#fff3da" />
+      <g fill="#a73f4e">
+        {[[28, 53], [54, 25], [119, 44]].map(([x, y], i) => (
+          <g transform={`translate(${x} ${y})`}>
+            <path d="M0 0v16m-1 3v4m3 3v7m-4 3v6" stroke="#b24952" stroke-width="3" stroke-dasharray=".1 5" stroke-linecap="round" />
+            <circle r="3.2" />
+            <circle class="signal" r="5" fill="none" stroke="currentColor" style={`animation-delay:${i * .34}s`} />
+          </g>
         ))}
       </g>
-    </g>
-  </svg>
-</a>
+      <path d="M181 69H224M215 61L224 69L215 77" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle class="transfer" cx="181" cy="69" r="3.6" fill="#c45852" />
+      <g class="cell">
+        <path d="M242 58C246 30 268 18 291 13S339 20 349 47S357 98 331 116S281 126 260 111S236 81 242 58Z" fill="url(#cytoplasm)" stroke="#b35b55" stroke-width="2" />
+        <path d="M247 59C251 34 271 23 293 18S334 25 344 49S352 95 328 112S284 121 263 107S241 83 247 59Z" fill="none" stroke="#fffaf1" stroke-width="2" />
+        <use href="#mitochondrion" transform="translate(268 46) rotate(-31)" />
+        <use href="#mitochondrion" transform="translate(330 70) rotate(75)" />
+        <use href="#mitochondrion" transform="translate(290 104) rotate(19) scale(.85)" />
+        <g fill="none" stroke="#cf7b65" stroke-width="2.6" stroke-linecap="round">
+          <path d="M291 38Q306 32 318 48M295 32Q310 28 321 42M300 26Q312 24 318 31" />
+          <path d="M262 77Q264 91 277 94M256 79Q257 92 269 97" />
+        </g>
+        <g fill="#d48a67">
+          <circle cx="281" cy="33" r="2" /><circle cx="257" cy="62" r="3.5" />
+          <circle cx="266" cy="66" r="1.8" /><circle cx="328" cy="49" r="3" />
+          <circle cx="320" cy="90" r="2.5" /><circle cx="310" cy="101" r="4" />
+          <circle cx="322" cy="99" r="1.7" /><circle cx="303" cy="111" r="1.9" />
+        </g>
+        <g class="nucleus">
+          <circle cx="294" cy="69" r="23" fill="url(#nucleus)" stroke="#913d4a" stroke-width="1.5" />
+          <path d="M278 66L291 54L306 63L296 76L282 80L278 66L306 63L307 81L296 76L291 54" fill="none" stroke="#ffddd0" stroke-opacity=".75" />
+          {[[278,66],[291,54],[306,63],[296,76],[282,80],[307,81]].map(([x,y]) => (
+            <circle cx={x} cy={y} r="2.6" fill="#fff3da" />
+          ))}
+        </g>
+      </g>
+    </svg>
+    <h2>{firstLine},<br />{secondLine}</h2>
+    <span class="read">Read the post <span aria-hidden="true">→</span></span>
+  </a>
+</section>
 
 <style>
-  :global(.home) a.insight {
+  .insights {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     margin: -18px 0 40px;
-    padding: 16px 26px;
+  }
+
+  :global(.home) a.insight {
+    display: grid;
+    grid-template-rows: auto clamp(120px, 18vw, 155px) 1fr auto;
+    gap: 12px;
+    padding: 20px 24px;
     border: 1px solid #e9cdbc;
     border-radius: 12px;
     background: linear-gradient(110deg, #fcebdc, #fff6ec 60%, #fce9e1);
     text-decoration: none;
   }
 
+  :global(.home) a.latest {
+    background: linear-gradient(110deg, #e9f1eb, #f9f9ef 60%, #e2f0ee);
+    border-color: #c4d9d1;
+  }
+  .latest :is(.label, .read) { color: #285f5b; }
   .label {
     font-size: 11px;
     font-weight: 700;
@@ -109,29 +129,28 @@ const chromosomes = peaks.map((height, i) => {
   }
 
   :global(.home) .insight h2 {
-    font-size: clamp(24px, 3.5vw, 30px);
-    margin: 5px 0 10px;
+    font-size: clamp(23px, 3.35vw, 28px);
+    margin: 0;
     text-wrap: balance;
   }
 
   .read { font-size: 14px; }
   .read span { display: inline-block; margin-left: 3px; }
-  :global(.home) a.insight:is(:hover, :focus-visible) { border-color: #c38c77; }
+  :global(.home) a.insight:is(:hover, :focus-visible) { border-color: currentColor; }
   .insight:is(:hover, :focus-visible) .read { text-decoration: underline; text-underline-offset: 4px; }
   .insight:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  svg { width: 100%; }
+  .insight :is(img, svg) { width: 100%; height: 100%; object-fit: contain; }
+  .insight img { mix-blend-mode: multiply; }
   .signal, .transfer { opacity: 0; }
 
   @media (max-width: 640px) {
+    .insights { grid-template-columns: 1fr; margin-bottom: 32px; }
     :global(.home) a.insight {
-      grid-template-columns: 1fr;
+      grid-template-rows: auto min(36vw, 150px) auto auto;
       padding: 18px 14px;
-      gap: 8px;
+      gap: 9px;
       text-align: center;
-      margin-bottom: 32px;
     }
-    svg { max-width: 320px; margin: auto; }
-    :global(.home) .insight h2 { font-size: clamp(21px, 6.6vw, 26px); margin: 5px auto 8px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
