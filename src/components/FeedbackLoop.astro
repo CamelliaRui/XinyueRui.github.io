@@ -1,0 +1,189 @@
+---
+interface Props { decorative?: boolean }
+const { decorative = false } = Astro.props;
+
+// Traced in the illustration's native coordinates. Each connected group
+// lifts off its own nodes, passes the orange arrow and converges on the laptop.
+const networks = [
+  {
+    nodes: [[1122,183],[1041,190],[1097,107],[1204,132],[1210,235],[1257,196],[1292,168]],
+    edges: 'M1041 190L1097 107L1122 183L1041 190M1122 183L1204 132L1210 235Z M1210 235L1257 196L1292 168',
+  },
+  {
+    nodes: [[1073,284],[1005,262],[1113,235],[1148,324],[1055,347],[1126,300],[1210,270]],
+    edges: 'M1005 262L1073 284L1113 235L1148 324L1073 284L1055 347L1148 324L1126 300L1210 270',
+  },
+  {
+    nodes: [[1081,387],[998,401],[1055,347],[1133,407],[1044,454],[1184,353]],
+    edges: 'M998 401L1055 347L1081 387L998 401L1044 454L1081 387L1133 407L1044 454M1081 387L1184 353',
+  },
+];
+const circuit = 'M1511 631 L1549 663 L1543 696 Q1451 741 1324 729 C1192 831 1011 882 770 771 L678 735 L572 692';
+---
+<span class:list={['loop', { thumbnail: decorative }]} data-feedback-loop>
+  <img src="/blog/the-bitter-lesson-in-biology/feedback-loop.webp" width="1774" height="887"
+    alt={decorative ? '' : 'A gene regulatory network flows from a virtual cell into a laptop. AI agents send a signal back to the culture dish.'} />
+  <svg viewBox="0 0 1774 887" aria-hidden="true" focusable="false" fill="none"
+       stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="network-fade">
+        <stop stop-color="white" stop-opacity="0" />
+        <stop offset="0.54" stop-color="white" />
+      </linearGradient>
+    </defs>
+    <path class="fade" d="M1045 65H1305V261Q1203 252 1190 328L1197 454H1045Z" fill="url(#network-fade)" />
+    <g stroke="#087d97" stroke-width="9">
+      <path class="excite" pathLength="100" d="M804 313L850 275L903 236L979 218L1041 190L1122 183L1204 132" />
+      <path class="excite" pathLength="100" d="M804 313L865 332L936 365L999 401L1055 347L1073 284L1113 235" />
+    </g>
+    {networks.map(({nodes, edges}, i) => {
+      const [x, y] = nodes[0];
+      return (
+        <g class="cluster" style={`transform-origin:${x}px ${y}px; --dx:${1510 - x}px; --dy:${520 - y}px; --lift:${220 - y}px; animation-delay:${i * .28}s`}>
+          <path d={edges} stroke="#13628b" stroke-width="5" />
+          {nodes.map(([cx,cy], j) => (
+            <circle cx={cx} cy={cy} r={j === 0 ? 16 : 11} fill={j === 0 ? '#ffc676' : '#76e4ee'} stroke="#174d70" stroke-width="4" />
+          ))}
+        </g>
+      );
+    })}
+    <path class="agents" d="M1565 543L1636 640L1511 631Z" stroke="#73ffea" stroke-width="8" />
+    {[[1565,543],[1636,640],[1511,631]].map(([cx,cy], i) => (
+      <circle class="activate" cx={cx} cy={cy} r="41" stroke="#78ffec" stroke-width="7" style={`animation-delay:${i * .27}s`} />
+    ))}
+    <g stroke="#007c6b">
+      <path d={circuit} class="return trail" pathLength="100" stroke-width="9" />
+      <path d={circuit} class="return pulse" pathLength="100" stroke-width="19" />
+      {[[572,692],[465,653],[303,706]].map(([cx,cy], i) => (
+        <ellipse class="ripple" cx={cx} cy={cy} rx="99" ry="63" fill="#71eace" fill-opacity=".45"
+          stroke-width="8" style={`animation-delay:${i * .23}s`} />
+      ))}
+    </g>
+    <path class="restart" d="M303 706Q303 423 464 355" pathLength="100" stroke="#d47549" stroke-width="11" />
+    <path class="pointer" d="M0 0L13 66L27 49L43 76L57 68L41 42L64 39Z"
+      stroke="#10283e" stroke-width="6" fill="white" />
+  </svg>
+</span>
+
+<style>
+  .loop {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2;
+    mix-blend-mode: multiply;
+  }
+  .thumbnail { aspect-ratio: auto; height: 100%; min-width: 0; min-height: 0; }
+  .loop img, .loop svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .loop svg { pointer-events: none; }
+  .loop svg * { animation-duration: 7.2s; animation-iteration-count: infinite; }
+  .fade, .cluster, .activate, .ripple, .pointer, .return, .agents, .excite, .restart { opacity: 0; }
+  .fade { animation-name: fade; }
+  .excite, .restart, .return { stroke-dasharray: 17 110; animation-timing-function: linear; }
+  .excite { animation-name: excite; }
+  .cluster { animation-name: transfer; animation-timing-function: linear; }
+  .agents { animation-name: agents; }
+  .activate, .ripple { transform-box: fill-box; transform-origin: center; }
+  .activate { animation-name: activate; }
+  .pointer { animation-name: cursor; }
+  .loop[data-steering] .pointer {
+    transform: translate(var(--px), var(--py)) !important;
+    opacity: 1 !important;
+  }
+  .return { animation-name: send; }
+  .pulse { stroke-dasharray: 0.8 130; animation-name: lead; }
+  .trail { stroke: #35bfa7; }
+  .ripple { animation-name: ripple; }
+  .restart { animation-name: restart; }
+
+  @keyframes excite {
+    0% { opacity: 0; stroke-dashoffset: 18; }
+    3%, 13% { opacity: 1; }
+    16% { opacity: 0; stroke-dashoffset: -100; }
+  }
+  @keyframes fade {
+    12%, 88% { opacity: 0; }
+    27%, 70% { opacity: .95; }
+  }
+  @keyframes transfer {
+    7% { opacity: 0; transform: none; }
+    13% { opacity: 1; transform: none; }
+    20% { transform: translate(116px, var(--lift)) rotate(12deg) scale(.93); }
+    26% { transform: translate(245px, calc(var(--lift) + 65px)) rotate(35deg) scale(.78); }
+    32% { opacity: 1; transform: translate(calc(var(--dx) - 70px), calc(var(--dy) - 132px)) rotate(65deg) scale(.59); }
+    38%, 100% { opacity: 0; transform: translate(var(--dx),var(--dy)) rotate(95deg) scale(.14); }
+  }
+  @keyframes agents {
+    36% { stroke-dasharray: 0 500; opacity: 0; }
+    46%, 54% { stroke-dasharray: 430 500; opacity: 1; }
+    61% { opacity: 0; }
+  }
+  @keyframes activate {
+    36% { opacity: 0; transform: scale(.65); }
+    40% { opacity: 1; }
+    47% { opacity: 0; transform: scale(1.5); }
+  }
+  @keyframes cursor {
+    28% { opacity: 0; transform: translate(1278px, 591px); }
+    34% { opacity: 1; transform: translate(1380px, 508px); }
+    43% { transform: translate(1572px, 557px); }
+    52%, 56% { transform: translate(1511px, 631px); }
+    54% { transform: translate(1511px, 631px) scale(.7); }
+    60% { opacity: 1; }
+    65%, 100% { opacity: 0; transform: translate(1402px, 598px); }
+  }
+  @keyframes send {
+    54% { opacity: 0; stroke-dashoffset: 17; }
+    58%, 77% { opacity: 1; }
+    80% { opacity: 0; stroke-dashoffset: -100; }
+  }
+  @keyframes lead {
+    54% { opacity: 0; stroke-dashoffset: 0.8; }
+    56%, 75% { opacity: 1; }
+    77% { opacity: 0; stroke-dashoffset: -100; }
+  }
+  @keyframes ripple {
+    78% { opacity: 0; transform: scale(.3); }
+    81% { opacity: 1; }
+    90% { opacity: 0; transform: scale(1.24); }
+  }
+  @keyframes restart {
+    86% { opacity: 0; stroke-dashoffset: 17; }
+    90%, 97% { opacity: 1; }
+    100% { opacity: 0; stroke-dashoffset: -100; }
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    .loop svg { display: none; }
+    .loop svg * { animation: none; }
+  }
+</style>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-feedback-loop]').forEach(loop => {
+    let idle: number;
+    function release() {
+      window.clearTimeout(idle);
+      delete loop.dataset.steering;
+    }
+    loop.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reduced.matches) return;
+      const rect = loop.getBoundingClientRect();
+      const u = (event.clientX - rect.left) / rect.width;
+      const v = (event.clientY - rect.top) / rect.height;
+      // Keep the illustrated cursor on the slanted screen, including its tail.
+      loop.style.setProperty('--px', (1275 + 332 * u - 31 * v) + 'px');
+      loop.style.setProperty('--py', (487 + 132 * v + 14 * u) + 'px');
+      loop.dataset.steering = '';
+      window.clearTimeout(idle);
+      idle = window.setTimeout(release, 1250);
+    });
+    loop.addEventListener('pointerleave', release);
+  });
+</script>

@@ -1,5 +1,10 @@
 ---
 import { getEntry } from 'astro:content';
+import FeedbackLoop from './FeedbackLoop.astro';
+
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+});
 
 const latestSlug = 'the-bitter-lesson-in-biology';
 const latest = await getEntry('blog', latestSlug);
@@ -26,13 +31,13 @@ const chromosomes = peaks.map((height, i) => {
 ---
 <section class="insights" aria-label="Recent insights">
   <a class="insight latest" href={`/blog/${latestSlug}/`}>
-    <span class="label">New insight</span>
-    <img src={`/blog/${latestSlug}/feedback-loop.webp`} width="1774" height="887" alt="" />
+    <span class="label">Insights [<time datetime={latest.data.date.toISOString()}>{dateFormat.format(latest.data.date)}</time>]</span>
+    <FeedbackLoop decorative />
     <h2>{latest.data.title}</h2>
     <span class="read">Read the post <span aria-hidden="true">→</span></span>
   </a>
   <a class="insight" href={`/blog/${slug}/`}>
-    <span class="label">Previous insight</span>
+    <span class="label">Insights [<time datetime={post.data.date.toISOString()}>{dateFormat.format(post.data.date)}</time>]</span>
     <svg viewBox="0 0 365 140" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="cytoplasm" cx=".36" cy=".3" r=".75">
@@ -139,8 +144,7 @@ const chromosomes = peaks.map((height, i) => {
   :global(.home) a.insight:is(:hover, :focus-visible) { border-color: currentColor; }
   .insight:is(:hover, :focus-visible) .read { text-decoration: underline; text-underline-offset: 4px; }
   .insight:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .insight :is(img, svg) { width: 100%; height: 100%; object-fit: contain; }
-  .insight img { mix-blend-mode: multiply; }
+  .insight svg { width: 100%; height: 100%; object-fit: contain; }
   .signal, .transfer { opacity: 0; }
 
   @media (max-width: 640px) {
