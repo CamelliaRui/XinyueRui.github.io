@@ -1,4 +1,5 @@
 ---
+const { fishing = false } = Astro.props;
 const library = Astro.url.pathname.startsWith('/library');
 const touches = [
   ['tail', 'Touch his tail'],
@@ -8,7 +9,7 @@ const touches = [
   ['head', 'Pet his head'],
 ];
 ---
-<div class:list={['porky', { napping: library }]} role="group"
+<div class:list={['porky', { napping: library, fishing }]} role="group"
   aria-label={library ? 'Play with Porky, sleeping on a book' : 'Play with Porky'}>
   <div class="stage">
     <svg viewBox="0 0 900 300" aria-hidden="true">
@@ -29,7 +30,7 @@ const touches = [
         </clipPath>
       </defs>
       {library && (
-        <g stroke-linejoin="round" stroke-linecap="round">
+        <g class="storybook" stroke-linejoin="round" stroke-linecap="round">
           <path fill="#98444a" stroke="#562c26" stroke-width="6"
             d="M886 160H47C-5 160-5 248 47 248H886V234H866V175H886Z" />
           <path fill="#ffefce" stroke="#64372a" stroke-width="5"
@@ -39,6 +40,11 @@ const touches = [
             d="M45 201H283M108 218H464M617 198H823M713 216H865" />
           <path fill="#367168" stroke="#25463e" stroke-width="5"
             d="M176 201H227Q221 231 226 288L201 270L177 288Q172 237 176 201Z" />
+          <g class="grumpy">
+            <image href="/porky-upright.webp" x="265" y="-205" width="342" height="374" />
+            <path fill="none" stroke="#d9503f" stroke-width="10"
+              d="M273 -154Q297 -151 296 -176M317 -176Q316 -151 340 -154M340 -132Q316 -135 317 -110M296 -110Q297 -135 273 -132" />
+          </g>
           <path class="snooze" fill="none" stroke="#754936" stroke-width="9"
             d="M841 64L866 59L846 91L874 86M879 9L916 2L888 49L928 42" />
         </g>
@@ -55,6 +61,26 @@ const touches = [
       <!-- Keep the shoulder behind the paw so a full wave never exposes the background. -->
       <path fill="#663d2a" d="M490 166C489 88 615 85 607 168Q593 184 559 181Q516 181 490 166Z" />
       <use href="#porky" clip-path="url(#body)" />
+      {fishing && (
+        <g class="rod" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M905 16Q1012 48 1140 160" fill="none" stroke="#59362b" stroke-width="18"/>
+          <path d="M905 16Q1012 48 1140 160" fill="none" stroke="#da9964" stroke-width="9"/>
+          <path d="M1071 104L1140 160" stroke="#562c26" stroke-width="38"/>
+          <path d="M1071 104L1140 160" stroke="#a84c49" stroke-width="26"/>
+          <path d="M1075 120L1090 102M1119 155L1134 137" stroke="#ffda91" stroke-width="7"/>
+          <g class="line">
+            <path d="M905 16Q919 137 905 234" fill="none" stroke="#754936" stroke-width="6"/>
+            <circle cx="905" cy="16" r="11" fill="#f5bc56" stroke="#603929" stroke-width="6"/>
+            <g class="fish" stroke="#234b49" stroke-width="6">
+              <path fill="#429b8c" d="M949 263Q971 231 993 230L985 263L993 295Q965 291 949 263Z"/>
+              <path fill="#65bbac" d="M832 263Q879 186 954 263Q879 340 832 263Z"/>
+              <path fill="#ffe8b9" stroke="none" d="M884 231Q869 261 884 295L902 294Q886 265 902 232Z"/>
+              <circle cx="858" cy="259" r="7" fill="#262320" stroke="none"/>
+              <path d="M913 253L926 263L913 273" fill="none"/>
+            </g>
+          </g>
+        </g>
+      )}
       <g class="paw">
         <!-- This brown outline moves with the white fur, including its upper edge. -->
         <path fill="#553023" d="M507 182Q496 156 518 137Q533 122 556 127Q602 135 598 176L593 184L513 181Z" />
@@ -76,11 +102,12 @@ const touches = [
           stroke="#d9503f" stroke-width="10" />
       </g>
     </svg>
+    {fishing && <button type="button" data-part="wand" aria-label="Play with the fish wand" title="Play with the fish wand"></button>}
     {touches.map(([part, label]) => (
       <button type="button" data-part={part} aria-label={label} title={label}></button>
     ))}
   </div>
-  <img class="upright" src="/porky-upright.webp" alt="" width="380" height="416" />
+  {!library && <img class="upright" src="/porky-upright.webp" alt="" width="380" height="416" />}
   <span class="sr-only" role="status"></span>
 </div>
 
@@ -89,11 +116,14 @@ const touches = [
   if (cat) {
     const status = cat.querySelector('[role="status"]')!;
     const messages: Record<string, string> = {
+      wand: 'Porky bats at the swinging fish twice.',
       head: 'Porky closes his eyes and purrs.',
       paw: 'Porky reaches out for your hand.',
       tail: 'Porky flicks his tail away, annoyed.',
       feet: 'Porky pulls his back feet away, annoyed.',
-      belly: 'Porky sits bolt upright and gives you a stern look.',
+      belly: cat.classList.contains('napping')
+        ? 'Porky springs upright on the book and glares at you.'
+        : 'Porky sits bolt upright and gives you a stern look.',
     };
     let timer: number;
     const rest = () => {
@@ -122,7 +152,7 @@ const touches = [
         if (previous) void cat.offsetWidth;
         cat.dataset.action = part;
         status.textContent = messages[part];
-        timer = window.setTimeout(rest, part === 'belly' ? 3200 : 1300);
+        timer = window.setTimeout(rest, part === 'belly' ? 3200 : part === 'wand' ? 2000 : 1300);
       });
     });
   }
@@ -192,7 +222,14 @@ const touches = [
     pointer-events: none;
   }
   [data-action="belly"] .upright { opacity: 1; }
-  [data-action="belly"] svg { opacity: 0; }
+  /* The book stays under his paws in both Library poses. */
+  .grumpy, [data-action="belly"] svg > :not(.storybook) { display: none; }
+  [data-action="belly"] .grumpy { display: inline; transform-origin: 450px 160px; }
+  .napping[data-action="belly"] svg {
+    position: absolute;
+    top: 4rem;
+    transform: translateY(-25%);
+  }
   [data-action="belly"] .stage { top: -1.5rem; height: 6.5rem; transform: none; }
   [data-action="belly"] button { pointer-events: none; }
   [data-action="belly"] [data-part="belly"] {
@@ -232,6 +269,11 @@ const touches = [
     @keyframes withdraw {
       16%, 60% { transform: translateX(var(--dodge)) rotate(calc(var(--flick) * .48)); }
     }
+    [data-action="belly"] .grumpy { animation: spring 320ms ease-out; }
+    @keyframes spring {
+      from { transform: scale(1.08, .55); }
+      65% { transform: scale(.98, 1.04); }
+    }
     @keyframes sit {
       from { translate: 0 1.25rem; opacity: 0; }
       70% { translate: 0 -0.18rem; }
@@ -240,6 +282,55 @@ const touches = [
       from { opacity: 0; }
       15%, 70% { opacity: 1; }
       to { translate: 0 -45px; opacity: 0; }
+    }
+  }
+
+  /* Keep the cat's original 900-unit drawing and reserve 270 units for the rod. */
+  .fishing { flex-basis: 16.875rem; }
+  .fishing .stage { width: 76.923%; }
+  [data-part="wand"] {
+    left: 89%; width: 41%; top: -10%; bottom: -5%;
+    clip-path: polygon(22% 0,100% 0,100% 100%,0 100%,0 65%,22% 58%);
+  }
+  .rod { transform-origin: 1140px 160px; }
+  .line { transform-origin: 905px 16px; }
+  .fish { transform-origin: 905px 263px; }
+  .stage:has([data-part="wand"]:is(:hover, :focus-visible)) .rod {
+    filter: drop-shadow(0 0 10px #c88349);
+  }
+  [data-action="wand"] .rod { transform: rotate(-15deg); }
+  [data-action="wand"] .line { transform: rotate(73deg); }
+  [data-action="wand"] .fish { transform: rotate(-50deg); }
+  [data-action="wand"] .paw { transform: rotate(-65deg); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-action="wand"] { --play: 2s ease-in-out both; }
+    [data-action="wand"] .rod { animation: cast var(--play); }
+    [data-action="wand"] .line { animation: dangle var(--play); }
+    [data-action="wand"] .fish { animation: wriggle var(--play); }
+    [data-action="wand"] .paw { animation: swat var(--play); }
+    @keyframes cast {
+      0%, 100% { transform: none; }
+      12%, 49% { transform: rotate(7deg); }
+      29%, 66% { transform: rotate(-15deg); }
+    }
+    @keyframes dangle {
+      0%, 100% { transform: none; }
+      13%, 53% { transform: rotate(-23deg); }
+      33%, 71%, 76% { transform: rotate(73deg); }
+      91% { transform: rotate(-12deg); }
+    }
+    @keyframes wriggle {
+      0%, 100% { transform: none; }
+      13%, 53% { transform: rotate(23deg); }
+      33%, 71% { transform: rotate(-50deg); }
+      76% { transform: rotate(-70deg); }
+    }
+    @keyframes swat {
+      0%, 100% { transform: none; }
+      21%, 58% { transform: rotate(13deg); }
+      34%, 71%, 76% { transform: rotate(-65deg); }
+      89% { transform: rotate(8deg); }
     }
   }
 </style>
