@@ -37,6 +37,11 @@ export const topics = [
         source: 'arXiv',
         url: 'https://arxiv.org/abs/2610.00898',
       },
+      {
+        title: 'Simulating the cell: from prediction to planning',
+        source: 'Nature Methods',
+        url: 'https://www.nature.com/articles/s41592-026-03359-5',
+      },
     ],
   },
   {
