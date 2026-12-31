@@ -17,6 +17,11 @@ export const topics = [
         source: 'Deep Phenotype',
         url: 'https://deepphenotype.substack.com/p/mapping-causal-human-biology-9e7',
       },
+      {
+        title: 'TYK2 inhibition as an example of genetics-driven drug development',
+        source: 'The Codon',
+        url: 'https://thecodon.substack.com/p/tyk2-inhibition-as-an-example-of',
+      },
     ],
   },
   {
