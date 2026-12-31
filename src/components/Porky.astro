@@ -62,6 +62,30 @@ const touches = [
       <path fill="#663d2a" d="M490 166C489 88 615 85 607 168Q593 184 559 181Q516 181 490 166Z" />
       <use href="#porky" clip-path="url(#body)" />
       {fishing && (
+        <g class="gaze">
+          <defs>
+            <linearGradient id="iris" x2="0" y2="1">
+              <stop stop-color="#54749b" />
+              <stop offset="1" stop-color="#ccecff" />
+            </linearGradient>
+            <clipPath id="eye-mask">
+              <ellipse cx="720" cy="104" rx="15" ry="17" />
+              <ellipse cx="754" cy="154" rx="17" ry="14" />
+            </clipPath>
+          </defs>
+          <g fill="url(#iris)" stroke="#291915" stroke-width="4">
+            <ellipse cx="720" cy="104" rx="15" ry="17" />
+            <ellipse cx="754" cy="154" rx="17" ry="14" />
+          </g>
+          <g clip-path="url(#eye-mask)">
+            <g class="pupils" fill="#21171a">
+              <circle cx="720" cy="104" r="10" />
+              <circle cx="754" cy="154" r="10" />
+              <circle cx="717" cy="99" r="3.5" fill="white" />
+              <circle cx="751" cy="149" r="3.5" fill="white" />
+            </g>
+          </g>
+        </g>
         <g class="rod" stroke-linecap="round" stroke-linejoin="round">
           <path d="M905 16Q1012 48 1140 160" fill="none" stroke="#59362b" stroke-width="18"/>
           <path d="M905 16Q1012 48 1140 160" fill="none" stroke="#da9964" stroke-width="9"/>
@@ -125,8 +149,25 @@ const touches = [
         ? 'Porky springs upright on the book and glares at you.'
         : 'Porky sits bolt upright and gives you a stern look.',
     };
+    const fish = cat.querySelector<SVGGElement>('.fish');
+    const eyes = cat.querySelector<SVGGElement>('.gaze');
+    const pupils = cat.querySelector<SVGGElement>('.pupils');
+    let frame = 0;
+    const followFish = () => {
+      if (!fish || !eyes || !pupils || !cat.isConnected) return;
+      // Follow the rendered lure through the combined rod and string rotations.
+      const target = fish.getBoundingClientRect();
+      const face = eyes.getBoundingClientRect();
+      const angle = Math.atan2(
+        target.top + target.height / 2 - face.top - face.height / 2,
+        target.left + target.width / 2 - face.left - face.width / 2
+      );
+      pupils.setAttribute('transform', `translate(${9 * Math.cos(angle)} ${7 * Math.sin(angle)})`);
+      frame = requestAnimationFrame(followFish);
+    };
     let timer: number;
     const rest = () => {
+      cancelAnimationFrame(frame);
       delete cat.dataset.action;
       status.textContent = '';
     };
@@ -151,6 +192,7 @@ const touches = [
         // Restart the animation even on a second tap on the same spot.
         if (previous) void cat.offsetWidth;
         cat.dataset.action = part;
+        if (part === 'wand') followFish();
         status.textContent = messages[part];
         timer = window.setTimeout(rest, part === 'belly' ? 3200 : part === 'wand' ? 2000 : 1300);
       });
@@ -292,6 +334,8 @@ const touches = [
     left: 89%; width: 41%; top: -10%; bottom: -5%;
     clip-path: polygon(22% 0,100% 0,100% 100%,0 100%,0 65%,22% 58%);
   }
+  .gaze { opacity: 0; }
+  [data-action="wand"] .gaze { opacity: 1; }
   .rod { transform-origin: 1140px 160px; }
   .line { transform-origin: 905px 16px; }
   .fish { transform-origin: 905px 263px; }
@@ -304,6 +348,7 @@ const touches = [
   [data-action="wand"] .paw { transform: rotate(-65deg); }
 
   @media (prefers-reduced-motion: no-preference) {
+    .gaze { transition: opacity 100ms ease; }
     [data-action="wand"] { --play: 2s ease-in-out both; }
     [data-action="wand"] .rod { animation: cast var(--play); }
     [data-action="wand"] .line { animation: dangle var(--play); }
