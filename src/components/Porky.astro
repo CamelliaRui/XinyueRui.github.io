@@ -65,24 +65,26 @@ const touches = [
         <g class="gaze">
           <defs>
             <linearGradient id="iris" x2="0" y2="1">
-              <stop stop-color="#54749b" />
-              <stop offset="1" stop-color="#ccecff" />
+              <stop stop-color="#4c4e60" />
+              <stop offset="1" stop-color="#a6bfd2" />
             </linearGradient>
+            <!-- Stay inside the original lids, including the tilt of the lower eye. -->
             <clipPath id="eye-mask">
-              <ellipse cx="720" cy="104" rx="15" ry="17" />
-              <ellipse cx="754" cy="154" rx="17" ry="14" />
+              <path d="M709 104Q709 92 719 90Q733 95 730 108C728 123 710 119 709 104Z" />
+              <path d="M742 149Q758 138 767 156C761 169 742 163 742 149Z" />
+            </clipPath>
+            <clipPath id="pupil-mask">
+              <path d="M714 104C714 98 720 93 725 95C734 99 732 110 722 111Q714 111 714 104Z" />
+              <path d="M746 152C746 141 763 143 763 151C762 160 746 161 746 152Z" />
             </clipPath>
           </defs>
-          <g fill="url(#iris)" stroke="#291915" stroke-width="4">
-            <ellipse cx="720" cy="104" rx="15" ry="17" />
-            <ellipse cx="754" cy="154" rx="17" ry="14" />
-          </g>
           <g clip-path="url(#eye-mask)">
-            <g class="pupils" fill="#21171a">
-              <circle cx="720" cy="104" r="10" />
-              <circle cx="754" cy="154" r="10" />
-              <circle cx="717" cy="99" r="3.5" fill="white" />
-              <circle cx="751" cy="149" r="3.5" fill="white" />
+            <g class="irises" fill="url(#iris)">
+              <rect x="708" y="90" width="24" height="23" />
+              <rect x="741" y="145" width="28" height="16" />
+            </g>
+            <g class="pupils">
+              <use href="#porky" clip-path="url(#pupil-mask)" />
             </g>
           </g>
         </g>
@@ -150,7 +152,7 @@ const touches = [
         : 'Porky sits bolt upright and gives you a stern look.',
     };
     const fish = cat.querySelector<SVGGElement>('.fish');
-    const eyes = cat.querySelector<SVGGElement>('.gaze');
+    const eyes = cat.querySelector<SVGGElement>('.irises');
     const pupils = cat.querySelector<SVGGElement>('.pupils');
     let frame = 0;
     const followFish = () => {
@@ -162,7 +164,7 @@ const touches = [
         target.top + target.height / 2 - face.top - face.height / 2,
         target.left + target.width / 2 - face.left - face.width / 2
       );
-      pupils.setAttribute('transform', `translate(${9 * Math.cos(angle)} ${7 * Math.sin(angle)})`);
+      pupils.setAttribute('transform', `translate(${5.5 * Math.cos(angle) - 2} ${3.5 * Math.sin(angle) + 1})`);
       frame = requestAnimationFrame(followFish);
     };
     let timer: number;
