@@ -8,10 +8,14 @@ const currentPath = Astro.url.pathname;
     <a href="/" class="shrink-0 text-lg font-semibold text-text hover:text-accent transition-colors">
       Camellia Rui
     </a>
-    {currentPath === '/' && <Porky />}
-    <div class="flex shrink-0 items-center gap-4 sm:gap-6">
+    {(currentPath === '/' || currentPath.startsWith('/library')) && <Porky />}
+    <div class="flex shrink-0 items-center gap-3 sm:gap-6">
       <a href="/blog" class:list={["text-sm hover:text-accent transition-colors", currentPath.startsWith('/blog') ? 'text-accent' : 'text-text-secondary']}>
         Blog
+      </a>
+      <a href="/library/" aria-current={currentPath.startsWith('/library') ? 'page' : undefined}
+        class:list={["text-sm hover:text-accent transition-colors", currentPath.startsWith('/library') ? 'text-accent font-semibold' : 'text-text-secondary']}>
+        Library
       </a>
       <a href="/cv.pdf" class="text-sm text-text-secondary hover:text-accent transition-colors">
         CV
