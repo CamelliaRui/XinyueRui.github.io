@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { topics } from '../data/library';
+---
+<BaseLayout title="Library — Camellia Rui" description="Reading on human genetics, virtual cells, and agentic science.">
+  <div class="library">
+    <header>
+      <h1>Library</h1>
+      <p>Camellia's favorite readings, as for Dec 2026</p>
+    </header>
+    {topics.map(({ name, articles }, i) => (
+      <section aria-labelledby={`topic-${i}`}>
+        <h2 id={`topic-${i}`}>
+          <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          {name}
+        </h2>
+        <ul role="list">
+          {articles.map(({ title, source, url }) => (
+            <li>
+              <a href={url} target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>{title}</strong>
+                  <span class="source">{source}</span>
+                </div>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 16L16 4M5 4h11v11"/>
+                </svg>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .library { max-width: 896px; margin: auto; padding: 101px 24px 0; }
+  h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+  h1 { font-size: clamp(36px, 5vw, 48px); line-height: 1.1; letter-spacing: -.04em; }
+  header p { margin: 8px 0 40px; color: var(--color-text-secondary); line-height: 1.55; }
+  section { --mark: #803438; }
+  section:nth-of-type(2) { --mark: #225847; }
+  section:nth-of-type(3) { --mark: #254755; }
+  section + section { margin-top: 34px; }
+  h2, h2 span, a { display: flex; align-items: center; }
+  h2 { font-size: clamp(20px, 3vw, 25px); line-height: 1.22; letter-spacing: -.022em; gap: 14px; margin-bottom: 14px; }
+  h2 span { gap: 12px; color: var(--color-accent); font: 500 12px/1 var(--font-mono); letter-spacing: .04em; }
+  h2 span::after { content: ''; width: 24px; height: 1px; background: #c2917e; }
+  li { border-top: 1px solid var(--color-border); }
+  a { gap: 16px; padding: 15px 5px; text-decoration: none; line-height: 1.45; }
+  a::before { content: ''; width: 4px; height: 36px; background: var(--mark); border-radius: 2px; flex: none; }
+  strong { font-weight: 600; }
+  .source { display: block; margin-top: 3px; font-size: 14px; color: var(--color-text-secondary); }
+  svg { flex: none; margin-left: auto; color: var(--color-accent); }
+  a:is(:hover, :focus-visible) strong { color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  @media (max-width: 600px) {
+    .library { padding: 94px 18px 0; }
+    header p { margin-bottom: 32px; font-size: 15px; }
+    h2 { gap: 9px; }
+    h2 span { gap: 8px; }
+    h2 span::after { width: 12px; }
+    a { gap: 12px; padding-inline: 2px; }
+    section + section { margin-top: 26px; }
+  }
+</style>
