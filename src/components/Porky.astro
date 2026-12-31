@@ -1,4 +1,5 @@
 ---
+const library = Astro.url.pathname.startsWith('/library');
 const touches = [
   ['tail', 'Touch his tail'],
   ['feet', 'Touch his back feet'],
@@ -7,7 +8,8 @@ const touches = [
   ['head', 'Pet his head'],
 ];
 ---
-<div class="porky" role="group" aria-label="Play with Porky">
+<div class:list={['porky', { napping: library }]} role="group"
+  aria-label={library ? 'Play with Porky, sleeping on a book' : 'Play with Porky'}>
   <div class="stage">
     <svg viewBox="0 0 900 300" aria-hidden="true">
       <!-- Each joint follows a fur seam, with a little overlap at the pivot. -->
@@ -26,6 +28,21 @@ const touches = [
           <path d="M470 183H504L505 165Q506 156 516 148L507 151Q519 130 541 135L534 130Q553 131 562 140L558 131Q575 140 578 147L578 141Q596 153 596 175L599 184H611V300H470Z" />
         </clipPath>
       </defs>
+      {library && (
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <path fill="#98444a" stroke="#562c26" stroke-width="6"
+            d="M886 160H47C-5 160-5 248 47 248H886V234H866V175H886Z" />
+          <path fill="#ffefce" stroke="#64372a" stroke-width="5"
+            d="M874 175H50C17 175 17 233 50 233H874Q860 204 874 175Z" />
+          <path fill="#e9c69a" d="M870 178H50Q30 179 28 201Q38 190 59 190H866Z" />
+          <path fill="none" stroke="#cda175" stroke-width="4"
+            d="M45 201H283M108 218H464M617 198H823M713 216H865" />
+          <path fill="#367168" stroke="#25463e" stroke-width="5"
+            d="M176 201H227Q221 231 226 288L201 270L177 288Q172 237 176 201Z" />
+          <path class="snooze" fill="none" stroke="#754936" stroke-width="9"
+            d="M841 64L866 59L846 91L874 86M879 9L916 2L888 49L928 42" />
+        </g>
+      )}
       <!-- Fur normally hidden by the back paws becomes visible on a flick. -->
       <g class="tail">
         <path fill="#3c2118" d="M55 116Q96 95 166 95L214 107L221 139Q113 184 61 153Z" />
@@ -151,6 +168,10 @@ const touches = [
   .happy, .annoyed, .upright { opacity: 0; }
   [data-action="head"] .happy, [data-action="paw"] .happy,
   [data-action="tail"] .annoyed, [data-action="feet"] .annoyed { opacity: 1; }
+  .napping .stage { transform: translateY(-74%); }
+  .napping:not([data-action]) .happy { opacity: 1; }
+  .napping:not([data-action]) .heart, [data-action] .snooze { display: none; }
+  .napping:not([data-action]) .paw { animation: none; }
   .heart { transform: translate(813px, 16px); }
   [data-action="paw"] .heart { transform: translate(524px, 50px); }
   .paw { transform-origin: 550px 159px; }
