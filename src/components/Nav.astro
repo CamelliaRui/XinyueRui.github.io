@@ -2,13 +2,14 @@
 import Porky from './Porky.astro';
 
 const currentPath = Astro.url.pathname;
+const blogIndex = currentPath === '/blog' || currentPath === '/blog/';
 ---
 <nav class="fixed top-0 w-full bg-cream/95 backdrop-blur-sm border-b border-border z-50">
   <div class="max-w-4xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
     <a href="/" class="shrink-0 text-lg font-semibold text-text hover:text-accent transition-colors">
       Camellia Rui
     </a>
-    {(currentPath === '/' || currentPath.startsWith('/library')) && <Porky />}
+    {(currentPath === '/' || currentPath.startsWith('/library') || blogIndex) && <Porky fishing={blogIndex} />}
     <div class="flex shrink-0 items-center gap-3 sm:gap-6">
       <a href="/blog" class:list={["text-sm hover:text-accent transition-colors", currentPath.startsWith('/blog') ? 'text-accent' : 'text-text-secondary']}>
         Blog
