@@ -32,6 +32,11 @@ export const topics = [
         source: 'bioRxiv',
         url: 'https://www.biorxiv.org/content/10.64898/2026.03.18.712807v1',
       },
+      {
+        title: 'When Do Biological Reasoning Models Use Their Biological Inputs?',
+        source: 'arXiv',
+        url: 'https://arxiv.org/abs/2610.00898',
+      },
     ],
   },
   {
@@ -41,6 +46,16 @@ export const topics = [
         title: 'Compressing the World',
         source: 'Xinming Tu',
         url: 'https://xinmingtu.cn/blog/2026/compressing-the-world/',
+      },
+    ],
+  },
+  {
+    name: 'S2F Models',
+    articles: [
+      {
+        title: 'AlphaGenome 2',
+        source: 'Google DeepMind',
+        url: 'https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/alphagenome-2.pdf',
       },
     ],
   },
